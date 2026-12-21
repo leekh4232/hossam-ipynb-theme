@@ -1,0 +1,84 @@
+name: Build and Publish
+
+# Same rules as leekh4232/notepdf: a push to main whose commit message
+# contains "build" publishes; "major" or "minor" as a word picks the bump
+# level, anything else is a patch.
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-publish:
+    if: contains(github.event.head_commit.message, 'build')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      # No package.json dependencies (CSS and one ES module), so vsce runs
+      # through npx instead of npm ci.
+      VSCE: npx --yes @vscode/vsce@^4.1.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump version
+        id: pkg
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          msg=$(printf '%s' "$COMMIT_MSG" | tr '[:upper:]' '[:lower:]')
+          if echo "$msg" | grep -qw major; then
+            level=major
+          elif echo "$msg" | grep -qw minor; then
+            level=minor
+          else
+            level=patch
+          fi
+          echo "Bumping version ($level) from commit message: $COMMIT_MSG"
+          npm version "$level" --no-git-tag-version
+          echo "name=$(node -p "require('./package.json').name")" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Package VSIX
+        run: $VSCE package --no-dependencies --out "${{ steps.pkg.outputs.name }}-${{ steps.pkg.outputs.version }}.vsix"
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.pkg.outputs.name }}-${{ steps.pkg.outputs.version }}
+          path: "*.vsix"
+          if-no-files-found: error
+
+      # Trusted Publishing: needs a policy for this repo and workflow on the Marketplace publisher page
+      - name: Publish to VSCode Marketplace
+        run: $VSCE publish --no-dependencies --oidc
+
+      - name: Commit and tag version bump
+        run: |
+          git add package.json
+          git commit -m "chore: release v${{ steps.pkg.outputs.version }} [skip ci]"
+          git tag "v${{ steps.pkg.outputs.version }}"
+          git push origin HEAD:main
+          git push origin "v${{ steps.pkg.outputs.version }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.pkg.outputs.version }}
+          name: v${{ steps.pkg.outputs.version }}
+          files: "*.vsix"
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
