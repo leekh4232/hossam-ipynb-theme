@@ -1,0 +1,195 @@
+/*
+ * Hossam Notebook Theme: the Indigo page theme of Hossam MD Viewer for
+ * rendered notebook markdown cells.
+ *
+ * Adapted from hossam-md-viewer extension/media/page-themes/indigo.css (dark
+ * colours from extension/viewer.css), MIT License, Copyright (c) 2026 이광호.
+ * See THIRD_PARTY_NOTICES.md.
+ *
+ * Loaded into the shadow root of every markdown cell (see renderer.js), so
+ * the rendered cell is <div id="preview">. The webview body carries the VS
+ * Code theme kind as a class (vscode-light, vscode-dark,
+ * vscode-high-contrast, vscode-high-contrast-light); :host-context() reads it
+ * across the shadow boundary.
+ *
+ * Changed from the viewer sheet: the body size is left to VS Code's markdown
+ * font size setting, the cell background stays VS Code's, and list bullets
+ * are the browser's own (the viewer draws boxes only for its PDF capture).
+ */
+#preview {
+  --hossam-ink: #1c2333;
+  --hossam-sub: #5a6478;
+  --hossam-line: #d5dae4;
+  --hossam-soft: #f1f3f8;
+  --hossam-chip-line: #dfe3ec;
+  --hossam-accent: #3b4cca;
+  --hossam-note-bg: #fff8e1;
+  --hossam-note-bar: #e0a800;
+  --hossam-danger-bg: #fdecea;
+  --hossam-danger-bar: #c62828;
+  --hossam-info-bg: #e8eefc;
+  --hossam-info-bar: #2f4fb5;
+  --hossam-ok-bg: #e7f5f0;
+  --hossam-ok-bar: #0f7b5f;
+  --hossam-body-font: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --hossam-code-font: "D2Coding", Menlo, Consolas, "Noto Sans KR", monospace;
+
+  font-family: var(--hossam-body-font);
+  line-height: 1.65;
+  color: var(--hossam-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:host-context(body.vscode-dark) #preview,
+:host-context(body.vscode-high-contrast:not(.vscode-high-contrast-light)) #preview {
+  --hossam-ink: #f0f0f0;
+  --hossam-sub: #acacac;
+  --hossam-line: #2a2a2a;
+  --hossam-soft: #1c1c1c;
+  --hossam-chip-line: #2e2e2e;
+  --hossam-accent: #8c9cff;
+  --hossam-note-bg: #29230f;
+  --hossam-note-bar: #d9a514;
+  --hossam-danger-bg: #331b1c;
+  --hossam-danger-bar: #ef5350;
+  --hossam-info-bg: #18203a;
+  --hossam-info-bar: #6f8ff0;
+  --hossam-ok-bg: #12291f;
+  --hossam-ok-bar: #2fb38a;
+}
+
+/* ---- Headings ---- */
+#preview :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  color: var(--hossam-ink);
+  line-height: 1.65;
+  padding: 0;
+  border: 0;
+}
+#preview h1 {
+  font-size: 1.905em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 36px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--hossam-ink);
+}
+#preview h2 {
+  font-size: 1.333em;
+  letter-spacing: -0.01em;
+  margin: 30px 0 8px;
+  padding-left: 10px;
+  border-left: 5px solid var(--hossam-accent);
+}
+#preview h3 {
+  font-size: 1.095em;
+  margin: 22px 0 6px;
+}
+#preview h4 {
+  font-size: 1em;
+  margin: 20px 0 6px;
+}
+#preview :is(h5, h6) {
+  font-size: 1em;
+  margin: 18px 0 4px;
+  color: var(--hossam-sub);
+}
+/* A heading that opens the cell keeps the cell's top edge. */
+#preview > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+/* ---- Text blocks ---- */
+#preview p {
+  margin: 0 0 8px;
+}
+#preview :is(strong, b) {
+  font-weight: 700;
+}
+#preview a {
+  color: var(--hossam-accent);
+}
+#preview hr {
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--hossam-line);
+  margin: 20px 0;
+}
+#preview :is(ol, ul) {
+  padding-left: 20px;
+  margin: 0 0 8px;
+}
+#preview :is(ol, ul) :is(ol, ul) {
+  margin: 4px 0 8px;
+}
+#preview li {
+  margin: 0 0 0.25em;
+}
+
+/* ---- Inline code: a small chip ---- */
+#preview :not(pre) > code {
+  font-family: var(--hossam-code-font);
+  font-size: 0.92em;
+  background: var(--hossam-soft);
+  border: 1px solid var(--hossam-chip-line);
+  border-radius: 3px;
+  padding: 0 4px;
+  color: var(--hossam-ink);
+}
+
+/* ---- Fenced code: VS Code colours it with the editor theme ---- */
+#preview pre {
+  font-family: var(--hossam-code-font);
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* ---- Tables: flat grid, soft header ---- */
+#preview table {
+  width: 100%;
+  font-size: 0.876em;
+  line-height: 1.65;
+  margin: 7px 0 14px;
+  border-collapse: collapse;
+}
+#preview table :is(th, td) {
+  border: 1px solid var(--hossam-line);
+  padding: 0.4em 0.6em;
+  vertical-align: top;
+  text-align: left;
+}
+#preview :is(thead, th) {
+  background: var(--hossam-soft);
+  font-weight: 700;
+}
+
+/* ---- Quotes: tinted boxes with a colour bar ---- */
+#preview blockquote {
+  margin: 12px 0 18px;
+  padding: 10px 14px;
+  border: 0;
+  border-left: 5px solid var(--hossam-note-bar);
+  border-radius: 8px;
+  background: var(--hossam-note-bg);
+  color: var(--hossam-ink);
+}
+#preview blockquote > p {
+  margin: 0 0 8px;
+}
+#preview blockquote > :last-child {
+  margin-bottom: 0;
+}
+/* Kinds written as raw HTML, e.g. <blockquote class="info"> */
+#preview blockquote:is(.danger, .warning) {
+  background: var(--hossam-danger-bg);
+  border-left-color: var(--hossam-danger-bar);
+}
+#preview blockquote:is(.info, .tip) {
+  background: var(--hossam-info-bg);
+  border-left-color: var(--hossam-info-bar);
+}
+#preview blockquote.success {
+  background: var(--hossam-ok-bg);
+  border-left-color: var(--hossam-ok-bar);
+}

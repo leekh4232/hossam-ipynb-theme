@@ -1,0 +1,50 @@
+{
+  "name": "hossam-notebook-theme",
+  "displayName": "Hossam Notebook Theme",
+  "description": "Shows rendered Jupyter notebook markdown cells in the Hossam MD Viewer (Indigo) theme, with matching color themes.",
+  "version": "0.1.0",
+  "publisher": "leekh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leekh4232/hossam-ipynb-theme"
+  },
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Themes",
+    "Notebooks"
+  ],
+  "keywords": [
+    "jupyter",
+    "ipynb",
+    "notebook",
+    "markdown",
+    "theme"
+  ],
+  "contributes": {
+    "notebookRenderer": [
+      {
+        "id": "leekh.hossam-notebook-markdown-style",
+        "displayName": "Hossam Notebook markdown style",
+        "entrypoint": {
+          "extends": "vscode.markdown-it-renderer",
+          "path": "./media/renderer.js"
+        }
+      }
+    ],
+    "themes": [
+      {
+        "label": "Hossam Notebook Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/hossam-notebook-dark-color-theme.json"
+      },
+      {
+        "label": "Hossam Notebook Light",
+        "uiTheme": "vs",
+        "path": "./themes/hossam-notebook-light-color-theme.json"
+      }
+    ]
+  }
+}

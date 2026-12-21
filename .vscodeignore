@@ -1,0 +1,6 @@
+.vscode/**
+.git/**
+.gitignore
+.claude/**
+node_modules/**
+*.vsix
