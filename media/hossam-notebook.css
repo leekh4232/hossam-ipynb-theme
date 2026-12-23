@@ -68,7 +68,7 @@
   border: 0;
 }
 #preview h1 {
-  font-size: 1.905em;
+  font-size: 2.05em;
   line-height: 1.3;
   letter-spacing: -0.02em;
   margin: 36px 0 16px;
@@ -76,22 +76,22 @@
   border-bottom: 2px solid var(--hossam-ink);
 }
 #preview h2 {
-  font-size: 1.333em;
+  font-size: 1.45em;
   letter-spacing: -0.01em;
   margin: 30px 0 8px;
   padding-left: 10px;
   border-left: 5px solid var(--hossam-accent);
 }
 #preview h3 {
-  font-size: 1.095em;
+  font-size: 1.2em;
   margin: 22px 0 6px;
 }
 #preview h4 {
-  font-size: 1em;
+  font-size: 1.1em;
   margin: 20px 0 6px;
 }
 #preview :is(h5, h6) {
-  font-size: 1em;
+  font-size: 1.05em;
   margin: 18px 0 4px;
   color: var(--hossam-sub);
 }
