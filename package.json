@@ -22,7 +22,26 @@
     "markdown",
     "theme"
   ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "main": "./out/extension.js",
+  "browser": "./out/web.js",
+  "l10n": "./l10n",
   "contributes": {
+    "commands": [
+      {
+        "command": "hossam-notebook-theme.sendFeedback",
+        "title": "%cmd.sendFeedback.title%",
+        "category": "Hossam Notebook Theme"
+      }
+    ],
     "notebookRenderer": [
       {
         "id": "leekh.hossam-notebook-markdown-style",
@@ -33,5 +52,17 @@
         }
       }
     ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run typecheck && npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --platform=node --target=node18 --format=cjs --external:vscode --minify && esbuild src/web.ts --bundle --outfile=out/web.js --platform=browser --target=es2020 --format=cjs --external:vscode --minify",
+    "typecheck": "tsc -p ./ --noEmit",
+    "test:feedback": "esbuild src/feedback/feedback.test.ts --bundle --outfile=out/test/feedback.test.js --platform=node --target=node18 --format=cjs && node --test out/test/feedback.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.4.2",
+    "@types/vscode": "^1.84.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.1.6"
   }
 }

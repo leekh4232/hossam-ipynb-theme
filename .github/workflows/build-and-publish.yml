@@ -16,8 +16,7 @@ jobs:
       contents: write
       id-token: write
     env:
-      # No package.json dependencies (CSS and one ES module), so vsce runs
-      # through npx instead of npm ci.
+      # vsce runs through npx; package.json only lists what builds out/.
       VSCE: npx --yes @vscode/vsce@^4.1.0
     steps:
       - name: Checkout
@@ -51,6 +50,10 @@ jobs:
           echo "name=$(node -p "require('./package.json').name")" >> "$GITHUB_OUTPUT"
           echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
+      # vsce runs vscode:prepublish (type check and bundle), which needs these.
+      - name: Install build tools
+        run: npm ci
+
       - name: Package VSIX
         run: $VSCE package --no-dependencies --out "${{ steps.pkg.outputs.name }}-${{ steps.pkg.outputs.version }}.vsix"
 
@@ -67,7 +70,7 @@ jobs:
 
       - name: Commit and tag version bump
         run: |
-          git add package.json
+          git add package.json package-lock.json
           git commit -m "chore: release v${{ steps.pkg.outputs.version }} [skip ci]"
           git tag "v${{ steps.pkg.outputs.version }}"
           git push origin HEAD:main

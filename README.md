@@ -51,6 +51,15 @@ code --install-extension leekh.hossam-notebook-theme-<판>.vsix
 - 셀을 고친 뒤 실행(`Shift+Enter`)하거나 편집을 마치면 새 모양으로 다시 그려짐
 - 설치 전에 열어 둔 노트북은 닫았다가 다시 열면 바뀜
 
+### 불편한 점 보내기
+
+- 명령 팔레트(`Cmd+Shift+P` / `Ctrl+Shift+P`)에서 **Hossam Notebook Theme: 불편한 점 보내기**(Send Feedback)를 실행하고 제목과 내용을 적어 전송하면 [이 저장소의 이슈](https://github.com/leekh4232/hossam-ipynb-theme/issues)로 등록됨
+- 공개 이슈라서 제목과 내용, 보낸 GitHub 계정은 누구나 볼 수 있음
+- 적은 글 말고 함께 보내는 정보는 확장 이름 · 버전과 운영체제 이름 · 버전뿐임
+- 처음 보낼 때 브라우저에서 GitHub에 로그인함. 로그인 정보는 VS Code의 비밀 저장소(SecretStorage)에만 보관하고, 창의 **로그아웃**으로 지움
+- 보내지 못했거나 창을 닫아도 쓴 글은 남음
+- 브라우저에서 쓰는 VS Code(vscode.dev 등)에서는 입력 창 대신 GitHub의 새 이슈 쪽이 열림
+
 ## 설정
 
 - 이 확장에는 설정 항목이 없음

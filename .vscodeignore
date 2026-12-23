@@ -6,6 +6,10 @@
 .impeccable/**
 .DS_Store
 node_modules/**
+package-lock.json
+tsconfig.json
+src/**
+out/test/**
 *.vsix
 docs/**
 scripts/**
