@@ -20,6 +20,7 @@
   --hossam-ink: #1c2333;
   --hossam-sub: #5a6478;
   --hossam-line: #d5dae4;
+  --hossam-dots: #c3c9d6;
   --hossam-soft: #f1f3f8;
   --hossam-chip-line: #dfe3ec;
   --hossam-accent: #3b4cca;
@@ -46,6 +47,7 @@
   --hossam-ink: #f0f0f0;
   --hossam-sub: #acacac;
   --hossam-line: #2a2a2a;
+  --hossam-dots: #555555;
   --hossam-soft: #1c1c1c;
   --hossam-chip-line: #2e2e2e;
   --hossam-accent: #8c9cff;
@@ -84,7 +86,9 @@
 }
 #preview h3 {
   font-size: 1.2em;
-  margin: 22px 0 6px;
+  margin: 22px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px dotted var(--hossam-dots);
 }
 #preview h4 {
   font-size: 1.1em;
