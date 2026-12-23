@@ -134,22 +134,6 @@ def menu(x, y, w, items, row=30):
     return s, pos
 
 
-def palette(x, y, w, query, items, sel=0):
-    """VS Code 명령 팔레트. items: (왼쪽 글, 오른쪽 글) 또는 글."""
-    rowh = 26
-    s = rect(x, y, w, 46 + rowh * len(items), '#252526', '#454545', 6)
-    s += field(x + 8, y + 8, w - 16, query, 28)
-    for i, it in enumerate(items):
-        left, right = it if isinstance(it, tuple) else (it, '')
-        iy = y + 42 + i * rowh
-        if i == sel:
-            s += rect(x + 4, iy, w - 8, rowh - 2, '#04395e', None, 3)
-        s += t(x + 16, iy + 17, left, 13, '#e6e6e6')
-        if right:
-            s += t(x + w - 16, iy + 17, right, 12, '#9da1a6', 400, 'end')
-    return s
-
-
 def ext_icon(x, y, size=36):
     return (rect(x, y, size, size, '#3b4cca', None, 6)
             + t(x + size / 2, y + size * 0.66, 'H', size * 0.45, '#fff', 700, 'middle'))
@@ -347,23 +331,6 @@ def _():
     s += mark(1, 568, 102, 24, 20, 'left')
     s += note(124, 266, '✓ 단추 또는 Shift+Enter를 누르면 테마가 적용된 모양으로 바뀝니다.')
     return s + note(124, 290, '다시 고치려면 렌더된 셀을 두 번 누릅니다.')
-
-
-@fig('use-theme-cmd', 300)
-def _():
-    s = vscode(40, 20, 640, 260, side_title=None)
-    items = [('기본 설정: 색 테마', 'Ctrl+K Ctrl+T'), '기본 설정: 파일 아이콘 테마', '기본 설정: 제품 아이콘 테마']
-    s += palette(180, 56, 440, '>색 테마', items)
-    return s + mark(1, 188, 64, 424, 28, 'right') + mark(2, 184, 98, 432, 24, 'right')
-
-
-@fig('use-theme-pick', 300)
-def _():
-    s = vscode(40, 20, 640, 260, side_title=None)
-    items = [('Hossam Notebook Light', '밝은 테마'), ('Hossam Notebook Dark', '어두운 테마')]
-    s += palette(180, 56, 440, 'Hossam', items, sel=1)
-    s += mark(1, 184, 124, 432, 24, 'right')
-    return s + note(196, 196, '위아래 화살표로 옮기면 미리 보이고, Enter로 정합니다.')
 
 
 @fig('use-disable', 340)

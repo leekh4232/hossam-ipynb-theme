@@ -1,7 +1,7 @@
 # Hossam Notebook Theme
 
 - VS Code에서 Jupyter 노트북(`.ipynb`)의 마크다운 셀을 [Hossam MD Viewer](https://github.com/leekh4232/hossam-md-viewer)와 같은 Indigo 테마로 보여 주는 확장
-- 코드 셀과 편집기에 쓰는 색 테마 2종(`Hossam Notebook Dark`, `Hossam Notebook Light`)이 함께 들어 있음
+- 노트북의 마크다운 셀에만 적용됨. VS Code 자체의 색 테마는 바꾸지 않음
 - 수업 자료 노트북을 MD Viewer·NotePDF로 볼 때와 비슷한 모양으로 VS Code 안에서 읽을 수 있음
 - 소개 · 그림 설명서: https://leekh4232.github.io/hossam-ipynb-theme/
 
@@ -50,13 +50,6 @@ code --install-extension leekh.hossam-notebook-theme-<판>.vsix
 - 셀을 고친 뒤 실행(`Shift+Enter`)하거나 편집을 마치면 새 모양으로 다시 그려짐
 - 설치 전에 열어 둔 노트북은 닫았다가 다시 열면 바뀜
 
-### 색 테마 고르기
-
-- 명령 팔레트(`Cmd+Shift+P` / `Ctrl+Shift+P`) → **Preferences: Color Theme** → 아래 둘 중 하나 선택
-- `Hossam Notebook Dark`: MD Viewer 코드 셀과 같은 NotePDF Dark 색(짙은 남색 바탕)
-- `Hossam Notebook Light`: NotePDF Light 코드 색과 Indigo 남색 강조색
-- 색 테마는 고를 때만 적용됨. 다른 테마를 쓰고 있어도 마크다운 셀 모양은 그대로 적용됨
-
 ## 설정
 
 - 이 확장에는 설정 항목이 없음
@@ -64,13 +57,12 @@ code --install-extension leekh.hossam-notebook-theme-<판>.vsix
 
 ## 끄는 법
 
-- 마크다운 셀 모양: 확장 보기에서 **Hossam Notebook Theme** → **사용 안 함** → 노트북 다시 열기
-- 색 테마: **Preferences: Color Theme**에서 다른 테마 선택
+- 확장 보기에서 **Hossam Notebook Theme** → **사용 안 함** → 노트북 다시 열기
 
 ## 제한
 
 - VS Code의 기본 노트북 편집기에서만 적용됨. JupyterLab·Jupyter Notebook 웹 화면·Colab에는 적용 안 됨
-- 코드 셀 출력과 마크다운 안의 코드 블록 색은 VS Code 색 테마를 따름
+- 코드 셀과 그 출력, 마크다운 안의 코드 블록 색은 VS Code 색 테마를 따름
 - 본문 글꼴(Noto Sans KR)과 코드 글꼴(D2Coding)은 확장에 들어 있지 않음. 컴퓨터에 없으면 비슷한 기본 글꼴로 보임
 - 고대비(High Contrast) 어두운 테마에서는 어두운 색을 그대로 씀
 - MD Viewer의 목차·미니맵·PDF 변환·형광펜 같은 기능은 없음. 모양만 옮김

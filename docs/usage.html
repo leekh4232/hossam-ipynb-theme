@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사용 방법 · Hossam Notebook Theme</title>
-<meta name="description" content="노트북 열기, 마크다운 셀 모양, 편집과 보기 전환, 색 테마 Hossam Notebook Dark · Light 고르기, 끄는 법을 안내합니다.">
+<meta name="description" content="노트북 열기, 마크다운 셀 모양, 편집과 보기 전환, 끄는 법을 안내합니다.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://leekh4232.github.io/hossam-ipynb-theme/usage.html">
 <link rel="stylesheet" href="site.css">
@@ -29,14 +29,13 @@
 <main class="desk" id="top">
 <article class="sheet"><div class="doc">
   <h1>사용 방법</h1>
-  <p class="lede">설치한 뒤에는 따로 켤 것이 없습니다. 노트북을 열면 마크다운 셀이 Indigo 테마로 보이고, 원하면 색 테마도 바꿀 수 있습니다.</p>
+  <p class="lede">설치한 뒤에는 따로 켤 것이 없습니다. 노트북을 열면 마크다운 셀이 Indigo 테마로 보입니다. VS Code 자체의 색 테마는 바꾸지 않습니다.</p>
   <p class="figs-note">그림은 실제 화면을 단순하게 그린 것이며 VS Code 판과 테마에 따라 모양이 조금 다를 수 있습니다.</p>
 
   <ol class="toc">
     <li><a href="#open">노트북 열기</a></li>
     <li><a href="#look">마크다운 셀 모양</a></li>
     <li><a href="#edit">편집과 보기 전환</a></li>
-    <li><a href="#theme">색 테마 고르기</a></li>
     <li><a href="#off">끄는 법</a></li>
   </ol>
 
@@ -72,24 +71,6 @@
   </ol>
   <p class="ok">셀이 원문 대신 제목 막대와 색 상자가 있는 모양으로 바뀝니다.</p>
 
-  <h2 id="theme">색 테마 고르기</h2>
-  <p>마크다운 셀 모양은 어떤 색 테마에서도 적용됩니다. 코드 셀과 편집기 색까지 MD Viewer와 비슷하게 하려면 아래 두 테마 가운데 하나를 고릅니다.</p>
-  <div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th>테마</th><th>바탕</th><th>코드 색</th></tr></thead>
-    <tbody>
-      <tr><td>Hossam Notebook Dark</td><td>짙은 남색</td><td>MD Viewer 코드 셀과 같은 NotePDF Dark 색</td></tr>
-      <tr><td>Hossam Notebook Light</td><td>밝은 회색</td><td>NotePDF Light 색과 Indigo 남색 강조색</td></tr>
-    </tbody>
-  </table></div>
-  <ol class="steps">
-    <li><strong>명령 팔레트 열기</strong> 윈도우는 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, 맥은 <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>P</kbd>를 누릅니다.</li>
-    <li><strong>색 테마 명령 고르기</strong> <code>색 테마</code>를 입력하고 <span class="ui">기본 설정: 색 테마</span>를 고릅니다. 영어 화면에서는 <code>Preferences: Color Theme</code>입니다. <kbd>Ctrl</kbd>+<kbd>K</kbd> 다음 <kbd>Ctrl</kbd>+<kbd>T</kbd>(맥은 <kbd>⌘</kbd>+<kbd>K</kbd> 다음 <kbd>⌘</kbd>+<kbd>T</kbd>)로 바로 열 수도 있습니다.
-      <figure class="shot"><img src="assets/img/use-theme-cmd.svg" width="720" height="300" alt="1 명령 팔레트에 색 테마를 입력하고 2 기본 설정: 색 테마를 고릅니다." loading="lazy"><figcaption>1 명령 팔레트에 색 테마를 입력하고 2 기본 설정: 색 테마를 고릅니다.</figcaption></figure></li>
-    <li><strong>테마 고르기</strong> <code>Hossam</code>을 입력하면 두 테마만 남습니다. 위아래 화살표로 옮기면 미리 보이고, <kbd>Enter</kbd>를 누르면 정해집니다.
-      <figure class="shot"><img src="assets/img/use-theme-pick.svg" width="720" height="300" alt="1 Hossam Notebook Dark 또는 Light를 고르고 Enter를 누릅니다." loading="lazy"><figcaption>1 Hossam Notebook Dark 또는 Light를 고르고 Enter를 누릅니다.</figcaption></figure></li>
-  </ol>
-  <p>원래 테마로 돌아가려면 같은 명령에서 예전 테마(예: <span class="ui">Dark Modern</span>)를 고릅니다.</p>
-
   <h2 id="off">끄는 법</h2>
   <ol class="steps">
     <li><strong>확장 찾기</strong> 확장 보기에서 <code>Hossam Notebook</code>을 검색해 <span class="ui">Hossam Notebook Theme</span>을 누릅니다.</li>
@@ -97,7 +78,6 @@
       <figure class="shot"><img src="assets/img/use-disable.svg" width="720" height="340" alt="확장 정보 화면에서 1 사용 안 함을 누릅니다." loading="lazy"><figcaption>확장 정보 화면에서 1 사용 안 함을 누릅니다.</figcaption></figure></li>
     <li><strong>노트북 다시 열기</strong> 열려 있던 노트북 탭을 닫았다가 다시 열면 기본 모양으로 돌아갑니다.</li>
   </ol>
-  <p class="warn">확장을 끄면 색 테마 2종도 목록에서 빠집니다. Hossam Notebook 색 테마를 쓰던 중이라면 VS Code가 기본 테마로 바꿉니다.</p>
 </div></article>
 </main>
 
