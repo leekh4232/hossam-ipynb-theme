@@ -2,7 +2,7 @@
 
 실행: python3 scripts/site_figures.py  (docs/assets/img/*.svg를 다시 씀. 다른 폴더에 쓰려면 경로를 인자로 줌)
 공통 규칙: 강조색 #E53935, 번호 원 흰 글자, 창 모서리 6px, 폭 720px, 시스템 글꼴, 외부 자원 없음.
-틀과 조각은 leekh4232/notepdf의 scripts/site_figures.py와 같은 모양이다.
+틀과 조각은 leekh4232/hossam-notepdf의 scripts/site_figures.py와 같은 모양이다.
 """
 import os
 import sys

@@ -1,6 +1,6 @@
 name: Build and Publish
 
-# Same rules as leekh4232/notepdf: a push to main whose commit message
+# Same rules as leekh4232/hossam-notepdf: a push to main whose commit message
 # contains "build" publishes; "major" or "minor" as a word picks the bump
 # level, anything else is a patch.
 
