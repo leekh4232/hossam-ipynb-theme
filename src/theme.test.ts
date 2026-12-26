@@ -107,3 +107,44 @@ cell(
   (root) => getComputedStyle(root.querySelector('p')!).color,
   (color) => assert.equal(color, 'rgb(28, 35, 51)')
 );
+
+cell(
+  'words in a narrow table stay whole and a wide table scrolls',
+  `<table><tbody><tr><td>번호</td><td>DataFrame</td><td>value_counts_normalize</td><td>sort_values_ascending</td><td>${'긴 설명 '.repeat(40)}</td></tr></tbody></table>`,
+  { width: 400 },
+  (root) => {
+    const lines = [...root.querySelectorAll('td')].slice(0, 4).map((td) => {
+      const range = document.createRange();
+      range.selectNodeContents(td);
+      return new Set([...range.getClientRects()].map((box) => Math.round(box.top))).size;
+    });
+    const preview = root.getElementById('preview')!;
+    preview.scrollLeft = 10_000;
+    const end = root.querySelector('td:last-child')!.getBoundingClientRect().right;
+    return { lines, end, height: preview.scrollHeight - preview.clientHeight };
+  },
+  ({ lines, end, height }) => {
+    assert.deepEqual(lines, [1, 1, 1, 1]);
+    assert.ok(end <= 401, `the last column ends at ${end}`);
+    assert.equal(height, 0);
+  }
+);
+
+cell(
+  'long words outside tables still wrap',
+  `<p>${'a'.repeat(300)}</p>`,
+  { width: 400 },
+  (root) => root.querySelector('p')!.scrollWidth,
+  (width) => assert.ok(width <= 400)
+);
+
+cell(
+  'Mermaid labels do not take the word breaking of the cell',
+  '<pre style="all: unset;"><div class="mermaid"><span>long_identifier_name</span></div></pre>',
+  {},
+  (root) => {
+    const style = getComputedStyle(root.querySelector('span')!);
+    return [style.wordBreak, style.overflowWrap];
+  },
+  (value) => assert.deepEqual(value, ['normal', 'normal'])
+);

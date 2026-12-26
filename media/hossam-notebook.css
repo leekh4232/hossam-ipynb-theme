@@ -61,7 +61,16 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) {
   line-height: 1.65;
   color: var(--hossam-ink);
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* A table wider than the cell scrolls; VS Code would cut it off. */
+#preview:has(table) {
+  overflow: auto hidden;
+}
+/* Mermaid measures its labels outside the cell, without these two. */
+#preview .mermaid {
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 /* ---- Headings ---- */
