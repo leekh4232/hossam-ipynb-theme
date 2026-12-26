@@ -2,7 +2,7 @@
   "name": "hossam-notebook-theme",
   "displayName": "Hossam Notebook Theme",
   "description": "Shows rendered Jupyter notebook markdown cells in the Hossam MD Viewer (Indigo) theme.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "leekh",
   "license": "MIT",
   "repository": {
