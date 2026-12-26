@@ -103,6 +103,13 @@
 #preview > :is(h1, h2, h3, h4, h5, h6):first-child {
   margin-top: 0;
 }
+/* VS Code drops the bottom padding of a cell's last element. */
+#preview > h1:last-child {
+  padding-bottom: 14px;
+}
+#preview > h3:last-child {
+  padding-bottom: 5px;
+}
 
 /* ---- Text blocks ---- */
 #preview p {
