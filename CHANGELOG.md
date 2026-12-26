@@ -4,6 +4,14 @@
 
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를, 버전은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
+## [0.2.2] - 2026-12-26
+
+### 변경
+- **노트북 테마 도움말**이 여는 사용법 주소를 [새 주소](https://hossam.kr/apps/hossam-ipynb-theme/usage.html)로 바꿨습니다.
+
+### 수정
+- 셀의 마지막 요소가 인용문이나 색 상자일 때 상자 아래쪽 여백이 사라지던 문제를 고쳤습니다.
+
 ## [0.2.1] - 2026-12-26
 
 ### 추가
