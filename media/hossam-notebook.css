@@ -178,6 +178,10 @@
   background: var(--hossam-note-bg);
   color: var(--hossam-ink);
 }
+/* VS Code drops the bottom padding of a cell's last element. */
+#preview > blockquote:last-child {
+  padding-bottom: 10px;
+}
 #preview blockquote > p {
   margin: 0 0 8px;
 }
