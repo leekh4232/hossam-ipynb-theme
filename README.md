@@ -54,6 +54,12 @@ code --install-extension hossam-notebook-theme-<판>.vsix
 - 셀을 고친 뒤 실행(`Shift+Enter`)하거나 편집을 마치면 새 모양으로 다시 그려짐
 - 설치 전에 열어 둔 노트북은 닫았다가 다시 열면 바뀜
 
+### 도움말
+
+- 노트북 위쪽 도구 모음의 `…` 메뉴에서 **노트북 테마 도움말**(Notebook Theme Help)을 누르면 [사용법](https://leekh4232.github.io/hossam-ipynb-theme/usage.html)이 기본 브라우저에서 열림
+- 명령 팔레트에서는 **Hossam Notebook Theme: 노트북 테마 도움말**
+- VS Code가 외부 웹 사이트를 열지 물으면 **열기**를 누름
+
 ### 불편한 점 보내기
 
 - 명령 팔레트(`Cmd+Shift+P` / `Ctrl+Shift+P`)에서 **Hossam Notebook Theme: 불편한 점 보내기**(Send Feedback)를 실행하고 제목과 내용을 적어 전송하면 [이 저장소의 이슈](https://github.com/leekh4232/hossam-ipynb-theme/issues)로 등록됨

@@ -40,8 +40,22 @@
         "command": "hossam-notebook-theme.sendFeedback",
         "title": "%cmd.sendFeedback.title%",
         "category": "Hossam Notebook Theme"
+      },
+      {
+        "command": "hossam-notebook-theme.openHelp",
+        "title": "%cmd.openHelp.title%",
+        "category": "Hossam Notebook Theme"
       }
     ],
+    "menus": {
+      "notebook/toolbar": [
+        {
+          "command": "hossam-notebook-theme.openHelp",
+          "when": "notebookType == 'jupyter-notebook'",
+          "group": "z_help"
+        }
+      ]
+    },
     "notebookRenderer": [
       {
         "id": "leekh.hossam-notebook-markdown-style",

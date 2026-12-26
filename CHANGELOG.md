@@ -4,6 +4,11 @@
 
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를, 버전은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
+## [0.2.1] - 2026-12-26
+
+### 추가
+- 명령 **노트북 테마 도움말**(Notebook Theme Help)을 추가했습니다. 누르면 [사용법](https://leekh4232.github.io/hossam-ipynb-theme/usage.html) 쪽이 기본 브라우저에서 열립니다. 명령 팔레트와, 노트북 위쪽 도구 모음의 `…` 메뉴에 있습니다.
+
 ## [0.2.0] - 2026-12-23
 
 ### 추가
