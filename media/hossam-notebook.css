@@ -169,18 +169,26 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) {
 }
 
 /* ---- Tables: flat grid, soft header ---- */
+/* width, align and valign written in raw HTML win over these defaults. */
 #preview table {
-  width: 100%;
   font-size: 0.876em;
   line-height: 1.65;
-  margin: 7px 0 14px;
+  margin-block: 7px 14px;
   border-collapse: collapse;
+  text-align: left;
+}
+#preview table:not([width]) {
+  width: 100%;
+}
+#preview :is(thead, tbody, tfoot):not([valign]) {
+  vertical-align: top;
 }
 #preview table :is(th, td) {
   border: 1px solid var(--hossam-line);
   padding: 0.4em 0.6em;
-  vertical-align: top;
-  text-align: left;
+}
+#preview th:not([align]) {
+  text-align: inherit;
 }
 #preview :is(th, thead td) {
   background: var(--hossam-soft);

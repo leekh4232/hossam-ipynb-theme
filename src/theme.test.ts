@@ -148,3 +148,25 @@ cell(
   },
   (value) => assert.deepEqual(value, ['normal', 'normal'])
 );
+
+cell(
+  'align, valign and width of an HTML table are kept',
+  `<table width="50%"><thead><tr><th>머리</th></tr></thead><tbody><tr><td align="center">a</td><td align="right" valign="bottom">b</td><td>c</td></tr><tr align="center" valign="middle"><td>d</td></tr></tbody></table>
+   <table><tbody><tr><td style="text-align:right">e</td></tr></tbody></table>`,
+  {},
+  (root) => ({
+    cells: [...root.querySelectorAll('th, td')].map((td) => [getComputedStyle(td).textAlign.replace(/^-\w+-/, ''), getComputedStyle(td).verticalAlign]),
+    widths: [...root.querySelectorAll('table')].map((table) => Math.round(table.getBoundingClientRect().width)),
+  }),
+  ({ cells, widths }) => {
+    assert.deepEqual(cells, [
+      ['left', 'top'],
+      ['center', 'top'],
+      ['right', 'bottom'],
+      ['left', 'top'],
+      ['center', 'middle'],
+      ['right', 'top'],
+    ]);
+    assert.deepEqual(widths, [380, 760]);
+  }
+);
