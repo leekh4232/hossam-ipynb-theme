@@ -170,3 +170,19 @@ cell(
     assert.deepEqual(widths, [380, 760]);
   }
 );
+
+cell(
+  'a heading that opens a box, a list item or a centred block adds no gap',
+  '<div align="center"><h1>a</h1></div><blockquote><h3>b</h3></blockquote><ul><li><h3>c</h3></li></ul><p>본문</p><h2>d</h2>',
+  {},
+  (root) => [...root.querySelectorAll('h1, h2, h3')].map((heading) => getComputedStyle(heading).marginTop),
+  (margins) => assert.deepEqual(margins, ['0px', '0px', '0px', '30px'])
+);
+
+cell(
+  'every heading level is smaller than the one above',
+  [1, 2, 3, 4, 5, 6].map((level) => `<h${level}>제목</h${level}>`).join(''),
+  {},
+  (root) => [...root.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((heading) => parseFloat(getComputedStyle(heading).fontSize)),
+  (sizes) => assert.deepEqual(sizes, [...new Set(sizes)].sort((a, b) => b - a))
+);

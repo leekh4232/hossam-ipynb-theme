@@ -111,8 +111,11 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) {
   margin: 18px 0 4px;
   color: var(--hossam-sub);
 }
-/* A heading that opens the cell keeps the cell's top edge. */
-#preview > :is(h1, h2, h3, h4, h5, h6):first-child {
+#preview h6 {
+  font-size: 1em;
+}
+/* A heading that opens the cell, a box, a list item or a table cell keeps its top edge. */
+:is(#preview, #preview > :first-child, blockquote, li, th, td) > :is(h1, h2, h3, h4, h5, h6):first-child {
   margin-top: 0;
 }
 /* VS Code drops the bottom padding of a cell's last element. */
