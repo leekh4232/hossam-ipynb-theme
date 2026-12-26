@@ -3,7 +3,8 @@
 - VS Code에서 Jupyter 노트북(`.ipynb`)의 마크다운 셀을 [Hossam MD Viewer](https://github.com/leekh4232/hossam-md-viewer)와 같은 Indigo 테마로 보여 주는 확장
 - 노트북의 마크다운 셀에만 적용됨. VS Code 자체의 색 테마는 바꾸지 않음
 - 수업 자료 노트북을 MD Viewer·NotePDF로 볼 때와 비슷한 모양으로 VS Code 안에서 읽을 수 있음
-- 소개 · 그림 설명서: https://leekh4232.github.io/hossam-ipynb-theme/
+- 소개: https://leekh4232.github.io/hossam-ipynb-theme/
+- 사용법(그림 매뉴얼 · 예제 노트북): https://leekh4232.github.io/hossam-ipynb-theme/usage.html
 
 ## 바뀌는 모양
 
@@ -34,15 +35,17 @@ ext install leekh.hossam-notebook-theme
 
 ### vsix 파일
 
-- [마켓플레이스 쪽](https://marketplace.visualstudio.com/items?itemName=leekh.hossam-notebook-theme)의 **Version History** 탭에서 **Download**로 vsix 내려받기. [Releases](https://github.com/leekh4232/hossam-ipynb-theme/releases)에 올라와 있으면 거기서 받아도 됨
+- [Releases](https://github.com/leekh4232/hossam-ipynb-theme/releases/latest)의 **Assets**에서 `.vsix` 파일 내려받기
 - 확장 보기 오른쪽 위 `…` 메뉴 → **VSIX에서 설치…** → 내려받은 파일 선택
 - 명령줄로도 설치 가능
 
 ```
-code --install-extension leekh.hossam-notebook-theme-<판>.vsix
+code --install-extension hossam-notebook-theme-<판>.vsix
 ```
 
 ## 사용
+
+- 따라 하기 실습과 기능별 순서는 [사용법](https://leekh4232.github.io/hossam-ipynb-theme/usage.html)에 그림으로 있음
 
 ### 마크다운 셀
 
@@ -67,7 +70,7 @@ code --install-extension leekh.hossam-notebook-theme-<판>.vsix
 
 ## 끄는 법
 
-- 확장 보기에서 **Hossam Notebook Theme** → **사용 안 함** → 노트북 다시 열기
+- 확장 보기에서 **Hossam Notebook Theme** → **사용 안 함** → **확장 다시 시작**(단추가 나올 때) → 노트북 다시 열기
 
 ## 제한
 

@@ -165,6 +165,19 @@ pre code { padding: 0; background: none; font-size: 1em; }
 .warn::before { content: "주의"; color: var(--warn-ink); }
 .fact::before { content: "먼저 알아 둘 것"; color: var(--accent-deep); }
 
+/* 내려받기 · 바로 가기 단추와 실습 머리 */
+.get {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; margin: 0 8px 8px 0;
+  border-radius: 4px; font-size: 16px; font-weight: 650; line-height: 24px; text-decoration: none;
+  background: var(--accent); color: var(--sheet);
+}
+.get:hover { background: var(--accent-deep); color: var(--sheet); }
+.get.alt { background: none; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.get.alt:hover { color: var(--accent-deep); box-shadow: inset 0 0 0 1px var(--accent-deep); }
+.goal { padding: 12px 16px; list-style: none; background: var(--field); border-radius: 4px; }
+.steps .shot + .shot { margin-top: 20px; }
+
+.toc ul { margin-top: 6px; }
 .toc { margin: var(--u) 0 0; padding: 16px 20px 16px 40px; background: var(--field); border-radius: 4px; }
 .faq dt { font-weight: 700; margin-top: 24px; }
 .faq dt:first-child { margin-top: 0; }
@@ -176,10 +189,11 @@ pre code { padding: 0; background: none; font-size: 1em; }
 .tbl thead th { color: var(--ink-3); font-size: 15px; font-weight: 600; border-bottom-color: var(--ink-3); white-space: nowrap; }
 .tbl td:first-child { font-weight: 600; }
 
-/* 단계 그림: 폭 720px 기준, 좁은 화면에서는 폭에 맞게 줄어든다 */
+/* 단계 그림: 폭 720px 기준, 좁은 화면에서는 폭에 맞게 줄어든다. 누르면 원래 크기로 열린다 */
 .figs-note { margin-top: 12px; font-size: 15px; line-height: 24px; color: var(--ink-3); }
 .shot { margin: 14px 0 0; max-width: 720px; }
 .shot img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--hair); }
+.shot a { position: relative; display: block; }
 .shot figcaption { margin-top: 6px; font-size: 15px; line-height: 24px; color: var(--ink-2); }
 @media (prefers-color-scheme: dark) {
   .shot img { filter: brightness(0.9); }
@@ -211,6 +225,12 @@ pre code { padding: 0; background: none; font-size: 1em; }
   body { font-size: 17px; line-height: 28px; }
   .lede { font-size: 18px; line-height: 29px; }
   .steps > li { padding-left: 44px; }
+  .tbl.fit { min-width: 0; font-size: 15px; }
+  .tbl.fit th, .tbl.fit td { padding-right: 10px; }
+  .tbl.fit td:first-child { overflow-wrap: normal; }
+  /* 그림은 단계 번호 자리와 종이 여백까지 써서 크게 보인다 */
+  .shot { margin-right: -16px; margin-left: -16px; }
+  .steps .shot { margin-left: -60px; }
   .steps > li::before { width: 30px; height: 30px; font-size: 15px; top: 2px; }
   .site { gap: 18px; }
   .site a { font-size: 14px; }
