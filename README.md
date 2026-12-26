@@ -1,7 +1,8 @@
 # Hossam Notebook Theme
 
 - VS Code에서 Jupyter 노트북(`.ipynb`)의 마크다운 셀을 [Hossam MD Viewer](https://github.com/leekh4232/hossam-md-viewer)와 같은 Indigo 테마로 보여 주는 확장
-- 노트북의 마크다운 셀에만 적용됨. VS Code 자체의 색 테마는 바꾸지 않음
+- 노트북의 마크다운 셀에 적용됨. 코드를 실행한 결과 가운데 Markdown·LaTeX·JSON처럼 VS Code가 마크다운 셀과 같은 방식으로 그리는 것도 같은 모양이 됨
+- VS Code 자체의 색 테마는 바꾸지 않음
 - 수업 자료 노트북을 MD Viewer·NotePDF로 볼 때와 비슷한 모양으로 VS Code 안에서 읽을 수 있음
 - 소개: https://hossam.kr/apps/hossam-ipynb-theme/
 - 사용법(그림 매뉴얼 · 예제 노트북): https://hossam.kr/apps/hossam-ipynb-theme/usage.html
@@ -73,6 +74,7 @@ code --install-extension hossam-notebook-theme-<판>.vsix
 
 - 이 확장에는 설정 항목이 없음
 - 글자 크기는 VS Code 설정 **Notebook › Markup: Font Size**(`notebook.markup.fontSize`)를 따름
+- 글꼴과 줄 높이는 테마가 정함. VS Code 설정 `notebook.markup.fontFamily`와 `notebook.markdown.lineHeight`는 적용되지 않음
 
 ## 끄는 법
 
@@ -81,7 +83,7 @@ code --install-extension hossam-notebook-theme-<판>.vsix
 ## 제한
 
 - VS Code의 기본 노트북 편집기에서만 적용됨. JupyterLab·Jupyter Notebook 웹 화면·Colab에는 적용 안 됨
-- 코드 셀과 그 출력, 마크다운 안의 코드 블록 색은 VS Code 색 테마를 따름
+- 코드 셀과 글자·그림·표로 나오는 그 출력, 마크다운 안의 코드 블록 색은 VS Code 색 테마를 따름
 - 본문 글꼴(Noto Sans KR)과 코드 글꼴(D2Coding)은 확장에 들어 있지 않음. 컴퓨터에 없으면 비슷한 기본 글꼴로 보임
 - 고대비(High Contrast) 어두운 테마에서는 어두운 색을 그대로 씀
 - MD Viewer의 목차·미니맵·PDF 변환·형광펜 같은 기능은 없음. 모양만 옮김
