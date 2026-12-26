@@ -3,8 +3,8 @@
 - VS Code에서 Jupyter 노트북(`.ipynb`)의 마크다운 셀을 [Hossam MD Viewer](https://github.com/leekh4232/hossam-md-viewer)와 같은 Indigo 테마로 보여 주는 확장
 - 노트북의 마크다운 셀에만 적용됨. VS Code 자체의 색 테마는 바꾸지 않음
 - 수업 자료 노트북을 MD Viewer·NotePDF로 볼 때와 비슷한 모양으로 VS Code 안에서 읽을 수 있음
-- 소개: https://leekh4232.github.io/hossam-ipynb-theme/
-- 사용법(그림 매뉴얼 · 예제 노트북): https://leekh4232.github.io/hossam-ipynb-theme/usage.html
+- 소개: https://hossam.kr/apps/hossam-ipynb-theme/
+- 사용법(그림 매뉴얼 · 예제 노트북): https://hossam.kr/apps/hossam-ipynb-theme/usage.html
 
 ## 바뀌는 모양
 
@@ -45,7 +45,7 @@ code --install-extension hossam-notebook-theme-<판>.vsix
 
 ## 사용
 
-- 따라 하기 실습과 기능별 순서는 [사용법](https://leekh4232.github.io/hossam-ipynb-theme/usage.html)에 그림으로 있음
+- 따라 하기 실습과 기능별 순서는 [사용법](https://hossam.kr/apps/hossam-ipynb-theme/usage.html)에 그림으로 있음
 
 ### 마크다운 셀
 
@@ -56,7 +56,7 @@ code --install-extension hossam-notebook-theme-<판>.vsix
 
 ### 도움말
 
-- 노트북 위쪽 도구 모음의 `…` 메뉴에서 **노트북 테마 도움말**(Notebook Theme Help)을 누르면 [사용법](https://leekh4232.github.io/hossam-ipynb-theme/usage.html)이 기본 브라우저에서 열림
+- 노트북 위쪽 도구 모음의 `…` 메뉴에서 **노트북 테마 도움말**(Notebook Theme Help)을 누르면 [사용법](https://hossam.kr/apps/hossam-ipynb-theme/usage.html)이 기본 브라우저에서 열림
 - 명령 팔레트에서는 **Hossam Notebook Theme: 노트북 테마 도움말**
 - VS Code가 외부 웹 사이트를 열지 물으면 **열기**를 누름
 
