@@ -4,7 +4,7 @@
 
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를, 버전은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
-## [Unreleased]
+## [0.2.4] - 2026-12-26
 
 ### 변경
 - 6단계 제목을 5단계보다 조금 작게 했습니다.
