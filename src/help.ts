@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 const COMMAND = 'hossam-notebook-theme.openHelp';
-const HELP_PAGE = 'https://leekh4232.github.io/hossam-ipynb-theme/usage.html';
+const HELP_PAGE = 'https://hossam.kr/apps/hossam-ipynb-theme/usage.html';
 
 export function registerHelp(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
