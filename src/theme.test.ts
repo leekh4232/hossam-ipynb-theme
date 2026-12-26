@@ -186,3 +186,14 @@ cell(
   (root) => [...root.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((heading) => parseFloat(getComputedStyle(heading).fontSize)),
   (sizes) => assert.deepEqual(sizes, [...new Set(sizes)].sort((a, b) => b - a))
 );
+
+cell(
+  'code blocks use the same font as inline code',
+  '<p><code>a</code></p><pre><code>b</code></pre>',
+  {},
+  (root) => [...root.querySelectorAll('code')].map((code) => getComputedStyle(code).fontFamily),
+  ([inline, block]) => {
+    assert.match(inline, /D2Coding/);
+    assert.equal(block, inline);
+  }
+);

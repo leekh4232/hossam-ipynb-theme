@@ -165,9 +165,11 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) {
 }
 
 /* ---- Fenced code: VS Code colours it with the editor theme ---- */
-#preview pre {
+#preview :is(pre, pre > code) {
   font-family: var(--hossam-code-font);
   line-height: 1.5;
+}
+#preview pre {
   overflow-x: auto;
 }
 
