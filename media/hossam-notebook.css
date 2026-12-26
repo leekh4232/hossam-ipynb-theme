@@ -6,17 +6,18 @@
  * colours from extension/viewer.css), MIT License, Copyright (c) 2026 이광호.
  * See THIRD_PARTY_NOTICES.md.
  *
- * Loaded into the shadow root of every markdown cell (see renderer.js), so
- * the rendered cell is <div id="preview">. The webview body carries the VS
- * Code theme kind as a class (vscode-light, vscode-dark,
- * vscode-high-contrast, vscode-high-contrast-light); :host-context() reads it
- * across the shadow boundary.
+ * Loaded into the webview page and into the shadow root of every markdown cell
+ * (see renderer.js), so the rendered cell is <div id="preview">. The webview
+ * body carries the VS Code theme kind as a class (vscode-light, vscode-dark,
+ * vscode-high-contrast, vscode-high-contrast-light). The page's copy sets the
+ * colours on body and the cells inherit them; :host-context() would read the
+ * class from inside a cell, but Firefox and Safari do not know it.
  *
  * Changed from the viewer sheet: the body size is left to VS Code's markdown
  * font size setting, the cell background stays VS Code's, and list bullets
  * are the browser's own (the viewer draws boxes only for its PDF capture).
  */
-#preview {
+body {
   --hossam-ink: #1c2333;
   --hossam-sub: #5a6478;
   --hossam-line: #d5dae4;
@@ -34,22 +35,16 @@
   --hossam-ok-bar: #0f7b5f;
   --hossam-body-font: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --hossam-code-font: "D2Coding", Menlo, Consolas, "Noto Sans KR", monospace;
-
-  font-family: var(--hossam-body-font);
-  line-height: 1.65;
-  color: var(--hossam-ink);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
-
-:host-context(body.vscode-dark) #preview,
-:host-context(body.vscode-high-contrast:not(.vscode-high-contrast-light)) #preview {
+/* Lines and soft fills are see-through: dark themes differ in background. */
+body.vscode-dark,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) {
   --hossam-ink: #f0f0f0;
   --hossam-sub: #acacac;
-  --hossam-line: #2a2a2a;
+  --hossam-line: rgb(255 255 255 / 0.14);
   --hossam-dots: #555555;
-  --hossam-soft: #1c1c1c;
-  --hossam-chip-line: #2e2e2e;
+  --hossam-soft: rgb(255 255 255 / 0.05);
+  --hossam-chip-line: rgb(255 255 255 / 0.16);
   --hossam-accent: #8c9cff;
   --hossam-note-bg: #29230f;
   --hossam-note-bar: #d9a514;
@@ -59,6 +54,14 @@
   --hossam-info-bar: #6f8ff0;
   --hossam-ok-bg: #12291f;
   --hossam-ok-bar: #2fb38a;
+}
+
+#preview {
+  font-family: var(--hossam-body-font);
+  line-height: 1.65;
+  color: var(--hossam-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 /* ---- Headings ---- */
@@ -170,7 +173,7 @@
   vertical-align: top;
   text-align: left;
 }
-#preview :is(thead, th) {
+#preview :is(th, thead td) {
   background: var(--hossam-soft);
   font-weight: 700;
 }

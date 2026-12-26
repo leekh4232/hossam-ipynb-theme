@@ -71,12 +71,14 @@
     "vscode:prepublish": "npm run typecheck && npm run build",
     "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --platform=node --target=node18 --format=cjs --external:vscode --minify && esbuild src/web.ts --bundle --outfile=out/web.js --platform=browser --target=es2020 --format=cjs --external:vscode --minify",
     "typecheck": "tsc -p ./ --noEmit",
-    "test:feedback": "esbuild src/feedback/feedback.test.ts --bundle --outfile=out/test/feedback.test.js --platform=node --target=node18 --format=cjs && node --test out/test/feedback.test.js"
+    "test:feedback": "esbuild src/feedback/feedback.test.ts --bundle --outfile=out/test/feedback.test.js --platform=node --target=node18 --format=cjs && node --test out/test/feedback.test.js",
+    "test:theme": "esbuild src/theme.test.ts --bundle --outfile=out/test/theme.test.js --platform=node --target=node18 --format=cjs --external:playwright-core && node --test out/test/theme.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.4.2",
     "@types/vscode": "^1.84.0",
     "esbuild": "^0.20.0",
+    "playwright-core": "1.59.1",
     "typescript": "^5.1.6"
   }
 }

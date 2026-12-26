@@ -1,0 +1,109 @@
+/// <reference lib="dom" />
+/// <reference lib="dom.iterable" />
+// Draws cells with media/hossam-notebook.css in real browser engines, without a
+// window: npx playwright-core install chromium firefox webkit, then npm run test:theme
+import * as assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import { after, before, test } from 'node:test';
+import { Browser, chromium, firefox, webkit } from 'playwright-core';
+
+const css = fs.readFileSync('media/hossam-notebook.css', 'utf-8');
+
+// The rules of VS Code's own cell stylesheet (extensions/markdown-language-features/
+// notebook/index.ts) that compete with the theme.
+const VSCODE_CSS = `
+  div { width: 100%; }
+  *:first-child { margin-top: 0px; }
+  #preview > *:last-child { margin-bottom: 0; padding-bottom: 0; }
+  table > thead > tr > th { text-align: left; }
+  code { font-family: EditorFont; }
+  pre code { line-height: 1.357em; white-space: pre-wrap; }`;
+
+const engines = { chromium, firefox, webkit };
+const browsers: Record<string, Browser> = {};
+
+before(async () => {
+  for (const [name, engine] of Object.entries(engines)) {
+    browsers[name] = await engine.launch();
+  }
+});
+after(() => Promise.all(Object.values(browsers).map((browser) => browser.close())));
+
+interface Page {
+  bodyClass?: string;
+  background?: string;
+  width?: number;
+}
+
+// Runs check in the page with the root of one rendered cell, once per engine.
+function cell<T>(name: string, html: string, { bodyClass = 'vscode-light', background = '#fff', width = 760 }: Page, check: (root: ShadowRoot) => T, verify: (result: T) => void): void {
+  for (const engine of Object.keys(engines)) {
+    test(`${name} (${engine})`, async () => {
+      const page = await browsers[engine].newPage({ viewport: { width, height: 600 } });
+      try {
+        await page.setContent(
+          `<!DOCTYPE html><style>body { margin: 0; background: ${background} } #cell { overflow: hidden; font-size: 16px }</style><style>${css}</style><body class="${bodyClass}"><div id="cell"></div>`
+        );
+        await page.evaluate(
+          ([styles, content]) => {
+            document.getElementById('cell')!.attachShadow({ mode: 'open' }).innerHTML = `${styles}<div id="preview">${content}</div>`;
+          },
+          [`<style>${VSCODE_CSS}</style><style>${css}</style>`, html]
+        );
+        verify((await page.evaluate(`(${check})(document.getElementById('cell').shadowRoot)`)) as T);
+      } finally {
+        await page.close();
+      }
+    });
+  }
+}
+
+type Rgb = [number, number, number];
+
+function contrast(a: Rgb, b: Rgb): number {
+  const light = (rgb: Rgb): number => {
+    const [r, g, b] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [high, low] = [light(a), light(b)].sort((x, y) => y - x);
+  return (high + 0.05) / (low + 0.05);
+}
+
+// A CSS colour laid over an opaque background.
+function over(color: string, background: Rgb): Rgb {
+  const [r, g, b, alpha = 1] = color.match(/[\d.]+/g)!.map(Number);
+  return [r, g, b].map((v, i) => v * alpha + background[i] * (1 - alpha)) as Rgb;
+}
+
+const DARK = [
+  ['Dark 2026', '#121314'],
+  ['Dark Modern', '#1f1f1f'],
+  ['Monokai', '#272822'],
+] as const;
+
+for (const [theme, background] of DARK) {
+  cell(
+    `text, table lines and header show on ${theme}`,
+    '<p>글자</p><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>',
+    { bodyClass: 'vscode-dark', background },
+    (root) => ({
+      text: getComputedStyle(root.querySelector('p')!).color,
+      line: getComputedStyle(root.querySelector('td')!).borderTopColor,
+      header: getComputedStyle(root.querySelector('th')!).backgroundColor,
+    }),
+    ({ text, line, header }) => {
+      const paper = background.match(/\w\w/g)!.map((hex) => parseInt(hex, 16)) as Rgb;
+      assert.ok(contrast(over(text, paper), paper) > 7, `text ${text}`);
+      assert.ok(contrast(over(line, paper), paper) > 1.35, `line ${line}`);
+      assert.ok(contrast(over(header, paper), paper) > 1.1, `header ${header}`);
+    }
+  );
+}
+
+cell(
+  'high contrast light keeps dark text',
+  '<p>글자</p>',
+  { bodyClass: 'vscode-high-contrast vscode-high-contrast-light' },
+  (root) => getComputedStyle(root.querySelector('p')!).color,
+  (color) => assert.equal(color, 'rgb(28, 35, 51)')
+);
